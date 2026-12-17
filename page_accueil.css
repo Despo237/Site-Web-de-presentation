@@ -904,8 +904,11 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
      video{
     
       position: relative;
-        object-fit: cover; /*Recadre proprement sans déformer*/
-        z-index: -1;
+        display: block;
+        height: auto;
+        object-fit: contain;
+        z-index: 0;
+        max-width: 100%;
         border-radius: 5%;
      }
      video[poster="Img/mon binome.jpg"]{
@@ -1900,6 +1903,10 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    position: static;
+    z-index: 0;
   }
 
   .div_sec7 {
@@ -2055,9 +2062,12 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 
   #mamayo1 {
     display: block;
-    width: 100%;
-    height: auto;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
     padding: 0;
+    object-fit: cover;
   }
 
   .section10 #mamayo2 {
@@ -2114,6 +2124,22 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 
   .article_sec5 {
     width: calc(50% - 24px);
+  }
+
+  .zone_left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .etoile_sec8 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .zone_right {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-width: 0;
   }
 }
 
@@ -2241,6 +2267,12 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin: 40px 14px;
     padding: 24px 18px;
     border-top-left-radius: 40px;
+  }
+
+  .section8 > * {
+    grid-column: auto;
+    grid-row: auto;
+    min-width: 0;
   }
 
   .section8 h3 {

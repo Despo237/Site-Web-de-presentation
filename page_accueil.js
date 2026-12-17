@@ -1,4 +1,8 @@
- let hauteur , largeur;
+
+/*****************Controle de saisie des champs*******************/
+
+
+let hauteur , largeur;
   hauteur=screen.height;
   largeur=screen.width;
   
