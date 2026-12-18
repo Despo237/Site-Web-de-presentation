@@ -18,10 +18,15 @@
         <h5 class="sous_titre">  Ensemble, digitalisons vos processus. </h5>
      </div>
      
-         <nav class="nav_header" >
-           <label for="nav_mobile" class="nav_mobile">&#9776;</label>
-      <input type="checkbox"  id="nav_mobile">
-      <ul>
+         <nav class="nav_header" aria-label="Navigation principale">
+      <!-- La case à cocher permet d'ouvrir le menu sans JavaScript et reste accessible au clavier. -->
+      <input type="checkbox" id="nav_mobile" class="nav_toggle" aria-label="Ouvrir ou fermer le menu de navigation">
+      <label for="nav_mobile" class="nav_mobile" aria-hidden="true">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </label>
+      <ul class="nav_menu">
             <li> <a href="#" id="#DevOps" class="a_header" target="_blank" rel="noopener" > DevOps</a></li>
             <li> <a href="#" id="#DevOps"  class="a_header" target="blank" rel="noopener"> Full stack</a></li>
             <li> <a href="#"  id="#DevOps" class="a_header" target="blank" rel="noopener"> Observabilité</a></li>

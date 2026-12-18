@@ -1547,36 +1547,6 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 /*-----------------------                                              --------------------------------*/
          
                                                          
-   /*-----------------------        For a screen phone                           --------------------------------*/
-   
-   @media screen and (max-width:900px) {
-      /*------ on fait uniquement apparaitre notre menu hamgurger sur notre écran mobile ----------*/
-      .nav_mobile{
-        display: block;
-        font-size: 400%;
-        color: #0f2334;
-        cursor: pointer;
-      } 
-      nav ul{
-        display: none;
-      }
-      nav li{
-        width: 100%;
-        background-color: rgb(232, 221, 221);
-        position: relative;
-      }
-      nav{
-        position: relative;
-        left: 170px;
-        top: -113px
-        ;
-      }
-
-   }
-
-
-  /*-----------------------                                                    --------------------------------*/
-
 /*----------------------- Adaptation commune aux tablettes et smartphones -----------------------*/
 @media screen and (max-width: 900px) {
   html,
@@ -1598,6 +1568,12 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     height: auto;
     min-height: 72px;
     padding: 8px 20px;
+    background-color:  blanchedalmond;
+  }
+
+  /* Le logo et le bouton restent sur une seule ligne, aux deux extrémités du header. */
+  header .header_left {
+    display: none;
   }
 
   header div {
@@ -1615,52 +1591,148 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 9px;
   }
 
+  /* Le menu mobile utilise un vrai bouton visuel et un panneau déroulant propre. */
   .nav_header {
-    position: static;
+    position: relative;
+    top: 4px;
+    flex: 0 0 auto;
+    margin-left: auto;
     padding: 0;
-  }
-
-  .nav_mobile {
-    display: block;
-    font-size: 30px;
-    line-height: 1;
-    cursor: pointer;
-  }
-
-  nav input[type="checkbox"] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-  }
-
-  nav ul {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    z-index: 1001;
-    width: min(280px, 90vw);
-    padding: 8px;
-    background: #fff;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
-  }
-
-  nav input[type="checkbox"]:checked ~ ul {
-    display: block;
-  }
-
-  nav li {
-    display: block;
-    position: static;
-    width: auto;
-    padding: 12px;
     text-align: left;
   }
 
-  .a_header {
+  .nav_header .nav_toggle {
+    position: absolute;
     display: block;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nav_header .nav_mobile {
+    position: relative;
+    z-index: 1003;
+    display: flex;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #d8e1e8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(5, 51, 89, .12);
+    cursor: pointer;
+  }
+
+  .hamburger-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 21px;
+    height: 2px;
+    border-radius: 2px;
+    background: #053359;
+    transform: translate(-50%, -50%);
+    transition: transform .2s ease, opacity .2s ease;
+  }
+
+  /* Trois barres horizontales bien espacées indiquent clairement le menu. */
+  .hamburger-line:first-child {
+    transform: translate(-50%, -50%) translateY(-6px);
+  }
+
+  .hamburger-line:last-child {
+    transform: translate(-50%, -50%) translateY(6px);
+  }
+
+  /* À l'ouverture, les barres forment une croix rouge qui signale la fermeture. */
+  .nav_toggle:checked + .nav_mobile .hamburger-line {
+    background: #d32f2f;
+  }
+
+  .nav_toggle:checked + .nav_mobile .hamburger-line:first-child {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .nav_toggle:checked + .nav_mobile .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav_toggle:checked + .nav_mobile .hamburger-line:last-child {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  /* Le panneau reste dans la largeur de l'écran et s'ouvre sous le bouton. */
+  .nav_header .nav_menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1002;
+    display: grid;
+    width: min(320px, calc(100vw - 32px));
+    gap: 4px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #e1e8ed;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(5, 51, 89, .18);
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  }
+
+  .nav_toggle:checked ~ .nav_menu {
+    display: grid;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav_header .nav_menu li {
+    position: static;
+    display: block;
+    width: auto;
+    padding: 0;
+    text-align: left;
+  }
+
+  .nav_header .nav_menu .a_header {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #053359;
+    font-size: 16px;
+    text-align: left;
+    text-decoration: none;
+    transition: background-color .15s ease;
+  }
+
+  .nav_header .nav_menu .a_header:focus-visible,
+  .nav_header .nav_toggle:focus-visible + .nav_mobile {
+    outline: 3px solid #85b54a;
+    outline-offset: 3px;
+  }
+
+  .nav_header .nav_menu .a_header:hover {
+    background: #f0f5f8;
+    color: #053359;
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hamburger-line,
+    .nav_header .nav_menu {
+      transition: none;
+    }
   }
 
   header .letter {
@@ -2397,14 +2469,16 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin: 16px auto;
   }
 
-  /* Annule les changements visuels au toucher sans supprimer les styles de base. */
-  *:hover {
-    transition: none !important;
-  }
-
+  /* Neutralise les styles de survol qui ne conviennent pas aux écrans tactiles. */
   .a_header:hover {
     color: #4e7a9e;
     font-size: inherit;
+  }
+
+  .nav_header .nav_menu .a_header:hover {
+    background: transparent;
+    color: #053359;
+    font-size: 16px;
   }
 
   .para3_sec4:hover {
