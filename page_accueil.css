@@ -2319,3 +2319,158 @@ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     text-align: left;
   }
 }
+
+/*----------------------- Confort de navigation sur écran tactile -----------------------*/
+@media (hover: none) and (pointer: coarse) {
+  /* Centre les blocs et garde les éléments interactifs dans la largeur disponible. */
+  .section1,
+  .section2,
+  #section3,
+  .section4,
+  .section5,
+  .section6,
+  .section7,
+  .section8,
+  .section9,
+  .section10,
+  .citation,
+  footer {
+    text-align: center;
+  }
+
+  .section1 .content,
+  .div_left_sec6 {
+    justify-content: center;
+  }
+
+  .left_text,
+  .left_text1,
+  .para1_sec3,
+  .para2_sec3,
+  .para2_sec6,
+  .para3_sec6,
+  .para_sec7,
+  .para_sec8,
+  .para2_sec8,
+  .para3_sec8,
+  .para2_sec9,
+  .para_sec10,
+  .para2_sec5,
+  .para3_sec5 {
+    text-align: center;
+  }
+
+  .article_sec5,
+  .div_sec4,
+  .div2_sec4,
+  .div1_sec9,
+  .div2_sec9 {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .content_video_sec7 {
+    width: 100%;
+    max-width: 760px;
+    margin: 20px auto;
+    text-align: center;
+  }
+
+  .content_video_sec7 video {
+    display: block;
+    width: min(100%, 88.88vh, 760px);
+    max-width: 100%;
+    max-height: 50vh;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .input_sec8 {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #valid {
+    display: block;
+    width: fit-content;
+    margin: 16px auto;
+  }
+
+  /* Annule les changements visuels au toucher sans supprimer les styles de base. */
+  *:hover {
+    transition: none !important;
+  }
+
+  .a_header:hover {
+    color: #4e7a9e;
+    font-size: inherit;
+  }
+
+  .para3_sec4:hover {
+    background-color: aliceblue;
+    color: #053359;
+  }
+
+  .para4_sec4:hover {
+    background-color: transparent;
+    color: rgb(12, 13, 13);
+  }
+
+  .article_sec5:hover {
+    position: static;
+    top: auto;
+    left: auto;
+    border: 1.5px solid #74b04c;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .para6_sec5:hover {
+    background-color: #0f2334;
+    transform: none;
+  }
+
+  .lien_sec6:hover {
+    color: #4b0695fd;
+    font-size: inherit;
+  }
+
+  .para5_sec6:hover {
+    border-color: #acbbc6;
+    background-color: #acbbc6;
+    transform: none;
+  }
+
+  #valid:hover {
+    background-color: #380465fa;
+    transform: none;
+  }
+
+  .lien1_sec9:hover {
+    color: rgb(255, 132, 0);
+  }
+
+  .para3_sec9:hover {
+    background-color: #03ce58;
+    transform: none;
+  }
+
+  .para33_sec9:hover {
+    background-color: snow;
+    transform: none;
+  }
+
+  .para11_footer:hover {
+    background-color: rgba(124, 112, 112, 0.9);
+    transform: none;
+  }
+
+  .reseau_logo:hover {
+    transform: none;
+  }
+
+  .footer1 a:hover {
+    color: rgb(155, 153, 153);
+  }
+}
